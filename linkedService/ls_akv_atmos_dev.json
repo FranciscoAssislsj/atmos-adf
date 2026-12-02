@@ -1,0 +1,10 @@
+{
+	"name": "ls_akv_atmos_dev",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://kv-atmos-devwestus2-001.vault.azure.net/"
+		}
+	}
+}
