@@ -7,7 +7,7 @@
 				"type": "Copy",
 				"dependsOn": [
 					{
-						"activity": "web_get_apikey",
+						"activity": "current_date",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -53,7 +53,7 @@
 								"type": "Expression"
 							},
 							"date": {
-								"value": "@pipeline().parameters.date",
+								"value": "@variables('date')",
 								"type": "Expression"
 							},
 							"api_key": {
@@ -73,7 +73,7 @@
 								"type": "Expression"
 							},
 							"date": {
-								"value": "@pipeline().parameters.date",
+								"value": "@variables('date')",
 								"type": "Expression"
 							},
 							"file_name": {
@@ -104,16 +104,40 @@
 						"resource": "https://vault.azure.net/"
 					}
 				}
+			},
+			{
+				"name": "current_date",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "web_get_apikey",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "date",
+					"value": {
+						"value": "@utcNow('yyyy-MM-dd')",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
 			"city": {
-				"type": "string",
-				"defaultValue": "brasilia"
-			},
+				"type": "string"
+			}
+		},
+		"variables": {
 			"date": {
-				"type": "string",
-				"defaultValue": "@utcnow('yyyy-MM-dd')"
+				"type": "String"
 			}
 		},
 		"folder": {
