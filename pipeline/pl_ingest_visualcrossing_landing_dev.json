@@ -5,9 +5,14 @@
 			{
 				"name": "copy_visualcrossing_to_landing",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "web_get_apikey",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -49,6 +54,10 @@
 							},
 							"date": {
 								"value": "@pipeline().parameters.date",
+								"type": "Expression"
+							},
+							"api_key": {
+								"value": "@activity('web_get_apikey').output.value",
 								"type": "Expression"
 							}
 						}
