@@ -60,6 +60,11 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"items": {
+						"value": "@variables('date_list')",
+						"type": "Expression"
+					},
+					"batchCount": 10,
 					"activities": [
 						{
 							"name": "copy_visualcrossing_to_landing",
@@ -105,7 +110,7 @@
 											"type": "Expression"
 										},
 										"date": {
-											"value": "@variables('date')",
+											"value": "@formatDateTime(addDays(pipeline().parameters.startDate,item()),'yyyy-MM-dd')",
 											"type": "Expression"
 										},
 										"api_key": {
@@ -125,7 +130,7 @@
 											"type": "Expression"
 										},
 										"date": {
-											"value": "@variables('date')",
+											"value": "@formatDateTime(addDays(pipeline().parameters.startDate,item()),'yyyy-MM-dd')",
 											"type": "Expression"
 										},
 										"file_name": {
