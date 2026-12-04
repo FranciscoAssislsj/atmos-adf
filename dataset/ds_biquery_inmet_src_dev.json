@@ -1,0 +1,23 @@
+{
+	"name": "ds_biquery_inmet_src_dev",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_bigquery_inmet_dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"id_estacao": {
+				"type": "string"
+			},
+			"ano": {
+				"type": "int"
+			}
+		},
+		"folder": {
+			"name": "Inmet"
+		},
+		"annotations": [],
+		"type": "GoogleBigQueryV2Object",
+		"schema": []
+	}
+}
