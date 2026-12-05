@@ -135,10 +135,6 @@
 										"file_name": {
 											"value": "@toLower(concat(\n    'atmos_',pipeline().parameters.id_estacao, '_',\n    string(item()),\n    formatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'))",
 											"type": "Expression"
-										},
-										"id_estacao": {
-											"value": "@pipeline().parameters.id_estacao",
-											"type": "Expression"
 										}
 									}
 								}
