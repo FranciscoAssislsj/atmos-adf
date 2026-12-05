@@ -79,6 +79,10 @@
 							"id_estacao": {
 								"value": "@pipeline().parameters.id_estacao",
 								"type": "Expression"
+							},
+							"ano": {
+								"value": "@pipeline().parameters.ano",
+								"type": "Expression"
 							}
 						}
 					}
