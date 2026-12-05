@@ -104,6 +104,9 @@
 		"parameters": {
 			"id_estacao": {
 				"type": "string"
+			},
+			"ano": {
+				"type": "string"
 			}
 		},
 		"folder": {
