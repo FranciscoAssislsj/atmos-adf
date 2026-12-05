@@ -1,0 +1,41 @@
+{
+	"name": "ds_csv_inmet_estacao_landing_dev",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adlsg2_atmos_dev",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"file_name": {
+				"type": "string"
+			},
+			"id_estacao": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "Inmet"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@toLower(\n    concat(\n    'landing/inmet/estacao/'\n))",
+					"type": "Expression"
+				},
+				"fileSystem": "atmos-landing-dev-001"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
