@@ -50,7 +50,14 @@
 			{
 				"name": "foreach_ano",
 				"type": "ForEach",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "set_year_list",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
@@ -126,7 +133,7 @@
 											"type": "Expression"
 										},
 										"file_name": {
-											"value": "@toLower(concat('atmos_',pipeline().parameters.id_estacao, '_',formatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'))",
+											"value": "@toLower(concat(\n    'atmos_',pipeline().parameters.id_estacao, '_',\n    string(item()),\n    formatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'))",
 											"type": "Expression"
 										}
 									}
