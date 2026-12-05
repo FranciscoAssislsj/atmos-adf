@@ -26,7 +26,14 @@
 			{
 				"name": "set_year_list",
 				"type": "SetVariable",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "web_get_apikey",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -35,7 +42,7 @@
 				"typeProperties": {
 					"variableName": "year_list",
 					"value": {
-						"value": "@range(pipeline().parameters.startYear, add(sub(pipeline().parameters.endYear,pipeline().parameters.startYear),1))",
+						"value": "@range(pipeline().parameters.startYear, add(sub(pipeline().parameters.endYear,pipeline().parameters.startYear),0))",
 						"type": "Expression"
 					}
 				}
