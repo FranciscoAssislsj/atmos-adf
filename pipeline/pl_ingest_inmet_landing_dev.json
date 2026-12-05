@@ -22,8 +22,41 @@
 						"resource": "https://vault.azure.net/"
 					}
 				}
+			},
+			{
+				"name": "set_year_list",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "year_list",
+					"value": {
+						"value": "@range(pipeline().parameters.startYear, add(sub(pipeline().parameters.endYear,pipeline().parameters.startYear),1))",
+						"type": "Expression"
+					}
+				}
 			}
 		],
+		"parameters": {
+			"id_estacao": {
+				"type": "string"
+			},
+			"startYear": {
+				"type": "int"
+			},
+			"endYear": {
+				"type": "int"
+			}
+		},
+		"variables": {
+			"year_list": {
+				"type": "Array"
+			}
+		},
 		"folder": {
 			"name": "Inmet"
 		},
