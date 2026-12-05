@@ -79,7 +79,26 @@
 										"type": "Expression"
 									}
 								},
-								"enableStaging": false
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
 							},
 							"inputs": [
 								{
@@ -92,6 +111,22 @@
 										},
 										"ano": {
 											"value": "@item()",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "ds_csv_inmet_landing_dev",
+									"type": "DatasetReference",
+									"parameters": {
+										"ano": {
+											"value": "@item()",
+											"type": "Expression"
+										},
+										"file_name": {
+											"value": "@toLower(concat('atmos_',pipeline().parameters.id_estacao, '_',formatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'))",
 											"type": "Expression"
 										}
 									}
