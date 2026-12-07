@@ -10,7 +10,8 @@
 				"type": "string"
 			},
 			"ano": {
-				"type": "int"
+				"type": "int",
+				"defaultValue": 0
 			}
 		},
 		"folder": {
