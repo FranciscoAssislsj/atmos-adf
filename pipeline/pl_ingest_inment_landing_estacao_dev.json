@@ -22,8 +22,90 @@
 						"resource": "https://vault.azure.net/.default"
 					}
 				}
+			},
+			{
+				"name": "copy_inmet_to_landing_estacao",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "web_get_apiKey",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "GoogleBigQueryV2Source",
+						"query": {
+							"value": "@concat('select * from `basedosdados.br_inmet_bdmep.estacao` where id_estacao = ''',pipeline().parameters.id_estacao,'''\n')",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_biquery_inmet_src_dev",
+						"type": "DatasetReference",
+						"parameters": {
+							"id_estacao": {
+								"value": "@pipeline().parameters.id_estacao",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_csv_inment_landing_estacao_dev",
+						"type": "DatasetReference",
+						"parameters": {
+							"id_estacao": {
+								"value": "@pipeline().parameters.id_estacao",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@toLower(concat('atmos_',\npipeline().parameters.id_estacao,\n'_',\nformatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'\n)\n)",
+								"type": "Expression"
+							}
+						}
+					}
+				]
 			}
 		],
+		"parameters": {
+			"id_estacao": {
+				"type": "string"
+			}
+		},
 		"folder": {
 			"name": "Inmet"
 		},
