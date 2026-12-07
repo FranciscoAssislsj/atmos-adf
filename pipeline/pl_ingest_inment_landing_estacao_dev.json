@@ -16,7 +16,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"method": "GET",
-					"url": "https://kv-atmos-devwestus2-001.vault.azure.net/secrets/visualcrossing-api-key-dev/a541da1827e74e728add7cd7c09bc8f8?api-version=2025-07-01",
+					"url": "https://kv-atmos-devwestus2-001.vault.azure.net//secrets/visualcrossing-api-key-dev/a541da1827e74e728add7cd7c09bc8f8?api-version=2025-07-01",
 					"authentication": {
 						"type": "MSI",
 						"resource": "https://vault.azure.net/.default"
