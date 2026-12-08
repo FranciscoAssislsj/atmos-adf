@@ -8,10 +8,6 @@ Pipelines de ingestão do projeto **Atmos**, construídos no **Azure Data Factor
 
 ## Arquitetura
 
-![Arquitetura do projeto](docs/arquitetura.png)
-
-Fluxo da etapa de ingestão:
-
 ```mermaid
 flowchart LR
     subgraph Fontes
