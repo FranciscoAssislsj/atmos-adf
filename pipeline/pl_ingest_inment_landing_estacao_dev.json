@@ -46,7 +46,7 @@
 					"source": {
 						"type": "GoogleBigQueryV2Source",
 						"query": {
-							"value": "@concat('select * from `basedosdados.br_inmet_bdmep.estacao` where id_estacao = ''',pipeline().parameters.id_estacao,'''\n')",
+							"value": "@concat('select * from `basedosdados.br_inmet_bdmep.estacao`''')",
 							"type": "Expression"
 						}
 					},
@@ -77,9 +77,10 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"id_estacao": {
-								"value": "@pipeline().parameters.id_estacao",
+								"value": "0",
 								"type": "Expression"
-							}
+							},
+							"ano": 0
 						}
 					}
 				],
@@ -89,11 +90,11 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"id_estacao": {
-								"value": "@pipeline().parameters.id_estacao",
+								"value": "0",
 								"type": "Expression"
 							},
 							"file_name": {
-								"value": "@toLower(concat('atmos_',\npipeline().parameters.id_estacao,\n'_',\nformatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'\n)\n)",
+								"value": "@toLower(concat('atmos_',\nformatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'\n)\n)",
 								"type": "Expression"
 							}
 						}
