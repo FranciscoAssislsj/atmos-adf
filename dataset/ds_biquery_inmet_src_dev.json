@@ -7,7 +7,8 @@
 		},
 		"parameters": {
 			"id_estacao": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "0"
 			},
 			"ano": {
 				"type": "int",

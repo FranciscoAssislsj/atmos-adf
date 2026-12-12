@@ -6,9 +6,6 @@
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"id_estacao": {
-				"type": "string"
-			},
 			"file_name": {
 				"type": "string"
 			}
@@ -26,7 +23,7 @@
 					"type": "Expression"
 				},
 				"folderPath": {
-					"value": "@toLower(concat(\n    '/landing/inmet/estacao/',\n    dataset().id_estacao\n))",
+					"value": "@toLower(concat(\n    '/landing/inmet/estacao/'\n))",
 					"type": "Expression"
 				},
 				"fileSystem": "atmos-landing-dev-001"

@@ -46,7 +46,7 @@
 					"source": {
 						"type": "GoogleBigQueryV2Source",
 						"query": {
-							"value": "@concat('select * from `basedosdados.br_inmet_bdmep.estacao`''')",
+							"value": "select * from `basedosdados.br_inmet_bdmep.microdados`",
 							"type": "Expression"
 						}
 					},
@@ -76,10 +76,6 @@
 						"referenceName": "ds_biquery_inmet_src_dev",
 						"type": "DatasetReference",
 						"parameters": {
-							"id_estacao": {
-								"value": "@pipeline().parameters.id_estacao",
-								"type": "Expression"
-							},
 							"ano": 0
 						}
 					}
@@ -89,10 +85,6 @@
 						"referenceName": "ds_csv_inment_landing_estacao_dev",
 						"type": "DatasetReference",
 						"parameters": {
-							"id_estacao": {
-								"value": "@pipeline().parameters.id_estacao",
-								"type": "Expression"
-							},
 							"file_name": {
 								"value": "@toLower(concat('atmos_',\nformatDateTime(utcNow(), 'yyyyMMddHHmmss'),'.csv'\n)\n)",
 								"type": "Expression"
@@ -102,12 +94,6 @@
 				]
 			}
 		],
-		"parameters": {
-			"id_estacao": {
-				"type": "string",
-				"defaultValue": "0"
-			}
-		},
 		"folder": {
 			"name": "Inmet"
 		},
